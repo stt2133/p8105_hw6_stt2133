@@ -281,6 +281,25 @@ broom::tidy(birthweight_fit) |>
   knitr::kable(digits = 3)
 ```
 
+```{r birthweight-residuals}
+birthweight_df |>
+  add_predictions(birthweight_fit) |>
+  add_residuals(birthweight_fit) |>
+  ggplot(aes(x = pred, y = resid)) +
+  geom_point(alpha = .3) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "red") +
+  labs(
+    title = "Residuals versus fitted birthweight",
+    x = "Fitted birthweight (grams)",
+    y = "Residual: observed minus fitted birthweight (grams)"
+  )
+```
+For this fit, most observations form a dense cloud around zero at fitted
+weights of roughly 2500–4000 grams. However, several observations with low
+fitted weights have large positive residuals, including residuals exceeding
+2000 grams. A few fitted values are even negative, which is not a physically
+plausible birthweight. 
+
 
 Compare your model to two others:
   - One using length at birth and gestational age as predictors (main effects only)
