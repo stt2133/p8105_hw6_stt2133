@@ -358,3 +358,15 @@ cv_summary =
 cv_summary |>
   knitr::kable(digits = 2)
 ```
+
+```{r birthweight-cv-plot}
+cv_results |>
+  ggplot(aes(x = model, y = rmse)) +
+  geom_violin(fill = "blue", alpha = .3) +
+  labs(
+    title = "Cross-validated birthweight prediction error",
+    subtitle = "100 train/test splits",
+    x = "Model",
+    y = "RMSE (grams)"
+  )
+```
