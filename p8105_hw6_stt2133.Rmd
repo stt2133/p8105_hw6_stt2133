@@ -172,9 +172,33 @@ weather_coefficient_ratio =
   mutate(coefficient_ratio = tmin / prcp)
 ```
 
-Plot the distribution of your estimates, and describe these in words. Using the 5000 bootstrap estimates, identify the 2.5% and 97.5% quantiles to provide a 95% confidence interval for 𝑟̂ 2
- and 𝛽̂ 1𝛽̂ 2
-.
+Plot the distribution of your estimates, and describe these in words. 
+
+```{r weather-r-squared-plot}
+weather_r_squared |>
+  ggplot(aes(x = r.squared)) +
+  geom_density(fill = "blue", alpha = .3) +
+  labs(
+    title = "Bootstrap distribution of R-squared",
+    subtitle = "Central Park: tmax modeled using tmin and prcp",
+    x = "R-squared",
+    y = "Density"
+  )
+```
+
+```{r weather-ratio-plot}
+weather_coefficient_ratio |>
+  ggplot(aes(x = coefficient_ratio)) +
+  geom_density(fill = "blue", alpha = .3) +
+  labs(
+    title = "Bootstrap distribution of the coefficient ratio",
+    subtitle = "Slope for tmin divided by slope for prcp",
+    x = "Coefficient ratio (beta1 / beta2)",
+    y = "Density"
+  )
+```
+
+Using the 5000 bootstrap estimates, identify the 2.5% and 97.5% quantiles to provide a 95% confidence interval for 𝑟̂ 2 and 𝛽̂ 1𝛽̂ 2.
 
 Note: broom::glance() is helpful for extracting 𝑟̂ 2 from a fitted regression, and broom::tidy() (with some additional wrangling) should help in computing 𝛽̂ 1𝛽̂ 2.
 
