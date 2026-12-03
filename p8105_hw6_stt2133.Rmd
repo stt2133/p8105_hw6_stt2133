@@ -268,11 +268,23 @@ birthweight_df |>
 
 Propose a regression model for birthweight. This model may be based on a hypothesized structure for the factors that underly birthweight, on a data-driven model-building process, or a combination of the two. Describe your modeling process and show a plot of model residuals against fitted values – use add_predictions and add_residuals in making this plot.
 
+**Proposed model:** My proposed model uses length at birth (blength), head circumference at birth (bhead), gestational age (gaweeks), baby's sex (babysex), maternal pre-pregnancy weight (ppwt), and maternal smoking during pregnancy (smoken). This is a hypothesis-based additive model as infant measurements describe size and maturity, and the maternal variables are plausible additional predictors.
+
+```{r birthweight-model}
+birthweight_fit =
+  lm(
+    bwt ~ blength + bhead + gaweeks + babysex + ppwt + smoken,
+    data = birthweight_df
+  )
+
+broom::tidy(birthweight_fit) |>
+  knitr::kable(digits = 3)
+```
+
+
 Compare your model to two others:
   - One using length at birth and gestational age as predictors (main effects only)
   - One using head circumference, length, sex, and all interactions (including the three-way interaction) between these
 
 Make this comparison in terms of the cross-validated prediction error; use crossv_mc and functions in purrr as appropriate.
-
-
 
